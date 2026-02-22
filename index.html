@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Save the Forests</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 50px; background: #e0f7fa; }
+    h1 { color: green; }
+    input { padding: 10px; width: 200px; font-size: 16px; }
+    button { padding: 10px 20px; font-size: 16px; margin: 10px; cursor: pointer; }
+    #message { margin-top: 20px; font-weight: bold; color: darkgreen; }
+  </style>
+</head>
+<body>
+  <h1>🌳 Save the Forests!</h1>
+  <p>Donate in PKR to help protect our forests.</p>
+  <input type="number" id="amount" placeholder="Enter amount in PKR" />
+  <button onclick="donate()">Donate</button>
+  <div id="message"></div>
+
+  <h2>Learn More / Support</h2>
+  <button onclick="openLink('https://www.worldwildlife.org/')">World Wildlife Fund</button>
+  <button onclick="openLink('https://www.greenpeace.org/')">Greenpeace</button>
+  <button onclick="openLink('https://www.un.org/en/climatechange')">UN Climate Action</button>
+
+  <script>
+    function donate() {
+      const amount = document.getElementById('amount').value;
+      const message = document.getElementById('message');
+
+      if (!amount || amount <= 0) {
+        message.style.color = 'red';
+        message.textContent = "Please enter a valid amount in PKR!";
+      } else {
+        message.style.color = 'darkgreen';
+        message.textContent = `Thank you for donating ₹${amount} PKR! 💚`;
+      }
+    }
+
+    function openLink(url) {
+      window.open(url, "_blank"); // opens in a new tab
+    }
+  </script>
+</body>
+</html>
